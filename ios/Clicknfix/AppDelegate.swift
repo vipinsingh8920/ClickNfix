@@ -2,6 +2,8 @@ import UIKit
 import React
 import React_RCTAppDelegate
 import ReactAppDependencyProvider
+import Firebase
+import GoogleMaps
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -28,7 +30,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
       in: window,
       launchOptions: launchOptions
     )
-
+    FirebaseApp.configure()
+    GMSServices.provideAPIKey("AIzaSyAGrW-XyTRbxmwDN5LeUf22tyX22PrZTOc")
     return true
   }
 }

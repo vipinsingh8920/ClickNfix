@@ -1,0 +1,20 @@
+export default {
+  primary: '#2980B9',
+  secondary: '#34495E',
+  white: '#FFFFFF',
+  textDark: '#2C3E50',
+  textLight: '#999',
+  gray: '#BDC3C7',
+  lightGray: '#E0E0E0',
+  dark: '#2C3E50',
+  lightText: '#7F8C8D',
+  danger: '#E74C3C',
+  success: '#27AE60',
+  DustyGray:'#999',
+  transparentBlack: 'rgba(0,0,0,0.5)',
+  darkGray:"#444",
+  DodgerBlue:"#4a90e2",
+  yellow:"#F39C12",
+  golden:"#f39c12",
+  orange:"#FF7F50"
+};

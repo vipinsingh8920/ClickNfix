@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "380620548555",
+    "project_id": "clicknfix-2fd8d",
+    "storage_bucket": "clicknfix-2fd8d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:380620548555:android:30b348931094a5492cae4e",
+        "android_client_info": {
+          "package_name": "com.clicknfix"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBy8piZTEXVjOqS96c8aiizdnFu0tWwtwg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

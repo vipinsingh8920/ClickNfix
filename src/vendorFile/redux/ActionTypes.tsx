@@ -1,0 +1,3 @@
+// Image upload loader
+export const SET_IMAGE_UPLOADING = 'SET_IMAGE_UPLOADING';
+export const SET_IMAGE_UPLOAD_PROGRESS = 'SET_IMAGE_UPLOAD_PROGRESS';
