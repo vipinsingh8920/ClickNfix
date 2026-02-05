@@ -9,7 +9,6 @@ import FlashMessage from 'react-native-flash-message';
 import { Provider, useDispatch, useSelector } from 'react-redux';
 import { createStore } from 'redux';
 import allReducers from './src/reducers';
-/* Screens */
 import Splash from './src/views/Splash';
 import LoginHome from './src/views/LoginHome';
 import Faq from './src/views/Faq';
@@ -74,6 +73,7 @@ import UserDetailScreenVendor from './src/vendorFile/view/chat/UserDetailScreen'
 import { fetchRequestCount } from './src/config/countThunk';
 import { AsyncGet } from './src/components/AsyncGetSet';
 import { fetchChatCount } from './src/config/msgCountThunk';
+import { CopilotProvider } from 'react-native-copilot';
 
 // const store = createStore(allReducers);
 export const navigationRef = createNavigationContainerRef();
@@ -93,7 +93,6 @@ const CustomTabBar = ({ state, descriptors, navigation }: any) => {
   const dispatch = useDispatch();
   const count = useSelector(e => e.count.count);
   const chatCount = useSelector(e => e.count.chatCount);
- 
 
   const FetchCount = async () => {
     let userId = await AsyncGet('id');
@@ -280,208 +279,223 @@ function App() {
   return (
     <SafeAreaProvider>
       <Provider store={store}>
-        <NavigationContainer ref={navigationRef}>
-          <Stack.Navigator
-            initialRouteName="Splash"
-            screenOptions={{
-              headerShown: false,
-            }}
-          >
-            <Stack.Screen
-              name="WelcomeScreen"
-              component={WelcomeScreen}
-              options={{ headerShown: false }}
-            />
-            {/* vendor file */}
-            <Stack.Screen
-              name="CheckCredentailsScreen"
-              component={CheckCredentailsScreen}
-            />
-            <Stack.Screen name="AuthNavigator" component={AuthNavigator} />
-            <Stack.Screen name="MainNavigator" component={MainNavigator} />
-            <Stack.Screen name="UserChatScreen" component={UserChatScreen} />
-            {/* vendor file */}
-            <Stack.Screen
-              name="NoInternet"
-              component={NoInternet}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="PaymentMethods"
-              component={PaymentMethods}
-              options={{ title: 'Select Payment Mode' }}
-            />
-            <Stack.Screen
-              name="Service"
-              component={Service}
-              options={{ title: ' Services' }}
-            />
-            <Stack.Screen
-              name="ServiceDetails"
-              component={ServiceDetails}
-              options={({ route }) => ({ title: route.params.title })}
-            />
-            <Stack.Screen
-              name="OrderRating"
-              component={OrderRating}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="Search"
-              component={Search}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="FaqDetails"
-              component={FaqDetails}
-              options={{ title: 'Faq Details' }}
-            />
-            <Stack.Screen
-              name="ComingSoon"
-              component={ComingSoon}
-              options={{ title: 'Under Construction' }}
-            />
-            <Stack.Screen
-              name="FaqCategories"
-              component={FaqCategories}
-              options={{ title: 'Faq Categories' }}
-            />
-            <Stack.Screen
-              name="Faq"
-              component={Faq}
-              options={{ title: 'Faq' }}
-            />
-            <Stack.Screen
-              name="Home"
-              component={TabNavigator}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="LoginHome"
-              component={LoginHome}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="Otp"
-              component={Otp}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="Splash"
-              component={Splash}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="CheckPhone"
-              component={CheckPhone}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="ForgotPass"
-              component={ForgotPass}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="CreatePassword"
-              component={CreatePassword}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="Password"
-              component={Password}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="PrivacyPolicies"
-              component={PrivacyPolicies}
-              options={{ title: 'Privacy Policies' }}
-            />
-            <Stack.Screen
-              name="TermsAndConditions"
-              component={TermsAndConditions}
-              options={{ title: 'Terms and Conditions' }}
-            />
-            <Stack.Screen
-              name="Register"
-              component={Register}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="LocationEnable"
-              component={LocationEnable}
-              options={{ title: 'Location Enable' }}
-            />
-            <Stack.Screen
-              name="SelectCurrentLocation"
-              component={SelectCurrentLocation}
-              options={{ title: 'Pick your Location' }}
-            />
-            <Stack.Screen
-              name="CurrentLocation"
-              component={CurrentLocation}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="AddressList"
-              component={AddressList}
-              options={{ title: 'Address List' }}
-            />
-            <Stack.Screen
-              name="AddAddress"
-              component={AddAddress}
-              options={{ title: 'Add Address' }}
-            />
-            <Stack.Screen
-              name="Profile"
-              component={Profile}
-              options={{ title: 'Profile' }}
-            />
-            <Stack.Screen
-              name="MyBookingDetails"
-              component={MyBookingDetails}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="ServiceCart"
-              component={ServiceCart}
-              options={{ title: 'Service Cart' }}
-            />
-            <Stack.Screen
-              name="ServicePromoCode"
-              component={ServicePromoCode}
-              options={{ title: 'Service Promo Code' }}
-            />
-            <Stack.Screen
-              name="MyBookings"
-              component={MyBookings}
-              options={{ title: 'My Bookings' }}
-            />
-            <Stack.Screen
-              name="QuerySubmit"
-              component={QuerySubmit}
-              options={{ title: 'Submit your query' }}
-            />
-            <Stack.Screen
-              name="QueryServiceList"
-              component={QueryServiceList}
-              options={{ title: 'Submit your service' }}
-            />
-            <Stack.Screen name="Emergency" component={Emergency} />
-            <Stack.Screen
-              name="UserDetailScreen"
-              component={UserDetailScreen}
-            />
-            <Stack.Screen
-              name="UserDetailScreenVendor"
-              component={UserDetailScreenVendor}
-            />
-            <Stack.Screen
-              name="serviceSucessScreen"
-              component={serviceSucessScreen}
-            />
-          </Stack.Navigator>
-          <FlashMessage position="top" duration={8000} />
-        </NavigationContainer>
+        <CopilotProvider
+          overlay="svg"
+          animated
+          verticalOffset={30}
+          tooltipStyle={{
+            borderRadius: 2,
+          }}
+          labels={{
+            skip: 'Skip',
+            previous: 'Back',
+            next: 'Next',
+            finish: 'Done',
+          }}
+          stepNumberComponent={() => null}
+        >
+          <NavigationContainer ref={navigationRef}>
+            <Stack.Navigator
+              initialRouteName="Splash"
+              screenOptions={{
+                headerShown: false,
+              }}
+            >
+              <Stack.Screen
+                name="WelcomeScreen"
+                component={WelcomeScreen}
+                options={{ headerShown: false }}
+              />
+              {/* vendor file */}
+              <Stack.Screen
+                name="CheckCredentailsScreen"
+                component={CheckCredentailsScreen}
+              />
+              <Stack.Screen name="AuthNavigator" component={AuthNavigator} />
+              <Stack.Screen name="MainNavigator" component={MainNavigator} />
+              <Stack.Screen name="UserChatScreen" component={UserChatScreen} />
+              <Stack.Screen
+                name="NoInternet"
+                component={NoInternet}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="PaymentMethods"
+                component={PaymentMethods}
+                options={{ title: 'Select Payment Mode' }}
+              />
+              <Stack.Screen
+                name="Service"
+                component={Service}
+                options={{ title: ' Services' }}
+              />
+              <Stack.Screen
+                name="ServiceDetails"
+                component={ServiceDetails}
+                options={({ route }) => ({ title: route.params.title })}
+              />
+              <Stack.Screen
+                name="OrderRating"
+                component={OrderRating}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="Search"
+                component={Search}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="FaqDetails"
+                component={FaqDetails}
+                options={{ title: 'Faq Details' }}
+              />
+              <Stack.Screen
+                name="ComingSoon"
+                component={ComingSoon}
+                options={{ title: 'Under Construction' }}
+              />
+              <Stack.Screen
+                name="FaqCategories"
+                component={FaqCategories}
+                options={{ title: 'Faq Categories' }}
+              />
+              <Stack.Screen
+                name="Faq"
+                component={Faq}
+                options={{ title: 'Faq' }}
+              />
+              <Stack.Screen
+                name="Home"
+                component={TabNavigator}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="LoginHome"
+                component={LoginHome}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="Otp"
+                component={Otp}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="Splash"
+                component={Splash}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="CheckPhone"
+                component={CheckPhone}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="ForgotPass"
+                component={ForgotPass}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="CreatePassword"
+                component={CreatePassword}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="Password"
+                component={Password}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="PrivacyPolicies"
+                component={PrivacyPolicies}
+                options={{ title: 'Privacy Policies' }}
+              />
+              <Stack.Screen
+                name="TermsAndConditions"
+                component={TermsAndConditions}
+                options={{ title: 'Terms and Conditions' }}
+              />
+              <Stack.Screen
+                name="Register"
+                component={Register}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="LocationEnable"
+                component={LocationEnable}
+                options={{ title: 'Location Enable' }}
+              />
+              <Stack.Screen
+                name="SelectCurrentLocation"
+                component={SelectCurrentLocation}
+                options={{ title: 'Pick your Location' }}
+              />
+              <Stack.Screen
+                name="CurrentLocation"
+                component={CurrentLocation}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="AddressList"
+                component={AddressList}
+                options={{ title: 'Address List' }}
+              />
+              <Stack.Screen
+                name="AddAddress"
+                component={AddAddress}
+                options={{ title: 'Add Address' }}
+              />
+              <Stack.Screen
+                name="Profile"
+                component={Profile}
+                options={{ title: 'Profile' }}
+              />
+              <Stack.Screen
+                name="MyBookingDetails"
+                component={MyBookingDetails}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="ServiceCart"
+                component={ServiceCart}
+                options={{ title: 'Service Cart' }}
+              />
+              <Stack.Screen
+                name="ServicePromoCode"
+                component={ServicePromoCode}
+                options={{ title: 'Service Promo Code' }}
+              />
+              <Stack.Screen
+                name="MyBookings"
+                component={MyBookings}
+                options={{ title: 'My Bookings' }}
+              />
+              <Stack.Screen
+                name="QuerySubmit"
+                component={QuerySubmit}
+                options={{ title: 'Submit your query' }}
+              />
+              <Stack.Screen
+                name="QueryServiceList"
+                component={QueryServiceList}
+                options={{ title: 'Submit your service' }}
+              />
+              <Stack.Screen name="Emergency" component={Emergency} />
+              <Stack.Screen
+                name="UserDetailScreen"
+                component={UserDetailScreen}
+              />
+              <Stack.Screen
+                name="UserDetailScreenVendor"
+                component={UserDetailScreenVendor}
+              />
+              <Stack.Screen
+                name="serviceSucessScreen"
+                component={serviceSucessScreen}
+              />
+            </Stack.Navigator>
+            <FlashMessage position="top" duration={8000} />
+          </NavigationContainer>
+        </CopilotProvider>
       </Provider>
     </SafeAreaProvider>
   );

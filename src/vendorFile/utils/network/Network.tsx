@@ -1,16 +1,19 @@
 // simpleApi.ts
 import axios from 'axios';
 import { AsyncGet } from '../AsyncGetSet';
-export const  img_url= 'https://rohanwedspallabi.com/';
-const BASE_URL = 'https://rohanwedspallabi.com/api/';
-export const GET_BASE_URL = 'https://rohanwedspallabi.com/api/';
+// export const  img_url= 'https://rohanwedspallabi.com/';
+// const BASE_URL = 'https://rohanwedspallabi.com/api/';
+// export const GET_BASE_URL = 'https://rohanwedspallabi.com/api/';
+export const img_url = 'https://clicknfix.io/';
+const BASE_URL = 'https://clicknfix.io/api/';
+export const GET_BASE_URL = 'https://clicknfix.io/api/';
+
 
 const api = axios.create({
   baseURL: BASE_URL,
   timeout: 10000,
   headers: { 'Content-Type': 'application/json' },
 });
-
 
 // Get token from storage
 const getAuthHeader = async () => {
@@ -60,8 +63,8 @@ export const uploadImage = async (
     name: 'photo.jpg',
     type: 'image/jpeg',
   });
-console.log('object',GET_BASE_URL + api,formData)
-const headers = await getAuthHeader();
+  console.log('object', GET_BASE_URL + api, formData);
+  const headers = await getAuthHeader();
   const response = await axios.post(GET_BASE_URL + api, formData, {
     headers,
     onUploadProgress: (progressEvent: any) => {
@@ -73,4 +76,3 @@ const headers = await getAuthHeader();
   });
   return response?.data?.data?.image_url;
 };
-

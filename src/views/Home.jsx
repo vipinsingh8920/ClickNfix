@@ -491,6 +491,11 @@ import COLORS from '../components/Colors';
 import { showError } from '../utils/Message';
 import FastImage from 'react-native-fast-image';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { CopilotStep, walkthroughable, useCopilot } from 'react-native-copilot';
+import { responsiveHeight } from 'react-native-responsive-dimensions';
+import LoginAlertModal from '../components/LoginAlertModal';
+
+const WalkthroughableView = walkthroughable(View);
 
 const Home = props => {
   const navigation = useNavigation();
@@ -498,6 +503,7 @@ const Home = props => {
   const [banners, setBanners] = useState([]);
   const [service_types, setServiceTypes] = useState([]);
   const [notice, setNotice] = useState(false);
+  const [login, setLogin] = useState(false);
 
   const insets = useSafeAreaInsets();
 
@@ -507,8 +513,37 @@ const Home = props => {
   const pulseLoopRef = useRef(null);
   const glowLoopRef = useRef(null);
 
+  const { start } = useCopilot();
+
   useEffect(() => {
-    // Pulse animation
+    const showDashboardGuide = async () => {
+      const shown = await AsyncStorage.getItem('homeCopilotShown');
+      if (!global.id == 0 && !shown && !loading) {
+        setTimeout(start, 1200);
+        setTimeout(async () => {
+          await AsyncStorage.setItem('homeCopilotShown', 'true');
+        }, 3000);
+      }
+    };
+    showDashboardGuide();
+  }, [service_types, loading]);
+
+  const GetAsynData = async () => {
+    try {
+      const token = await AsyncStorage.getItem('auth_token');
+      if (!token) {
+        setLogin(true);
+      }
+    } finally {
+      setLoading(false); 
+    }
+  };
+
+  useEffect(() => {
+    GetAsynData();
+  }, []);
+
+  useEffect(() => {
     const pulseSequence = Animated.sequence([
       Animated.timing(pulse, {
         toValue: 1.08,
@@ -831,7 +866,6 @@ const Home = props => {
                       width: 110,
                       height: 45,
                       backgroundColor: 'rgba(255, 0, 0, 0.25)',
-                      //backgroundColor: 'rgba(43,169,227,0.25)',
                       borderRadius: 50,
                       opacity: glow,
                       transform: [{ scale: pulse }],
@@ -845,20 +879,37 @@ const Home = props => {
                 >
                   <Animated.View
                     style={{
-                      width: 150, // full container size
+                      width: 150,
                       height: 150,
                       borderRadius: 60,
                       overflow: 'hidden',
                       alignItems: 'center',
                       justifyContent: 'center',
                       transform: [{ scale: pulse }],
+                      //backgroundColor:'red',
+                      position: 'relative',
                     }}
                   >
                     <FastImage
-                      style={{ width: '100%', height: '100%' }} // GIF fills container
+                      style={{ width: '100%', height: '100%' }}
                       source={require('../assets/img/gif1.gif')}
                       resizeMode={FastImage.resizeMode.contain}
                     />
+                    <CopilotStep
+                      text="Tap here to request emergency service immediately."
+                      order={1}
+                      name="emergency"
+                    >
+                      <WalkthroughableView
+                        style={{
+                          width: 0,
+                          height: 0,
+                          opacity: 0,
+                          position: 'absolute',
+                          marginTop: responsiveHeight(5),
+                        }}
+                      />
+                    </CopilotStep>
                   </Animated.View>
                 </TouchableOpacity>
               </View>
@@ -874,6 +925,7 @@ const Home = props => {
         {view_service_types()}
         <View style={{ margin: 50 }} />
       </ScrollView>
+      <LoginAlertModal visible={login} onClose={() => setLogin(false)} />
     </SafeAreaView>
   );
 };
@@ -982,6 +1034,7 @@ const styles = StyleSheet.create({
     color: 'grey',
     color: colors.theme_bg_two,
   },
+  copilotRow: {},
 });
 
 function mapStateToProps(state) {

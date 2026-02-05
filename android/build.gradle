@@ -21,3 +21,14 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+
+subprojects {
+    plugins.withId("com.android.library") {
+        android {
+            lint {
+                abortOnError false
+            }
+        }
+    }
+}

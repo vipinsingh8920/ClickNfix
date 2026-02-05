@@ -31,10 +31,7 @@ import { useNavigation } from '@react-navigation/native';
 import CustomHeader from '../components/CustomHeader';
 import SendMessage from './chat/SendMessage';
 import axios from 'axios';
-import {
-  received_message,
-  img_url,
-} from '../config/Constants';
+import { received_message, img_url } from '../config/Constants';
 import { get, uploadImage } from '../components/axios';
 import PlacesAutocompleteModal from '../components/map/mapScreen';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -56,7 +53,6 @@ export default function Emergency({ route }: any) {
       cluster: 'ap2',
       forceTLS: true,
     });
-
     const channel = pusher.subscribe(`clickNfix${global.id}`);
     //console.log('customer side...',`clickNfix${global.id}`)
     channel.bind(`clickNfixEvent`, data => {
@@ -101,9 +97,6 @@ export default function Emergency({ route }: any) {
     address: '',
   });
 
-  // const [progress, setProgress] = useState<number>(0);
-  // const [uploading, setUploading] = useState<boolean>(false);
-
   const { uploading, progress } = useSelector(state => state.image_upload);
 
   const dispatch = useDispatch();
@@ -118,14 +111,14 @@ export default function Emergency({ route }: any) {
         per_page: 20,
       });
 
-    dispatch(fetchChatCount({ userType: 'customer', userId: currentUserId }));
+      dispatch(fetchChatCount({ userType: 'customer', userId: currentUserId }));
 
       if (pageNum === 1) {
-        setMessages(response.data.data);
+        setMessages(response?.data?.data);
       } else {
         setMessages(prev => GiftedChat.prepend(prev, response.data.data));
       }
-      setHasMore(response.data.next_page_url !== null);
+      setHasMore(response?.data?.next_page_url !== null);
     } catch (error) {
       console.error('Fetch error:', error);
     }

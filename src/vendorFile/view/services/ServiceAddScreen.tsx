@@ -83,11 +83,11 @@ const insets=useSafeAreaInsets();
     <Header title='Add Service category' />
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
       <DropDown
-         apiUrl="service/service-types" // ✅ API URL passed here
-         multiple={false} // true = multi-select, false = single select
+         apiUrl="service/service-types"
+         multiple={false}
          placeholder="Select Category Type"
          onChange={handleSelection}
-         defaultValue={[]} // Can pass default IDs here
+         defaultValue={[]}
          iconName="spa"
          label="Service type"
          iconType="material"

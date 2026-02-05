@@ -19,12 +19,22 @@ import Loader from '../../components/Loader';
 import { AsyncGet } from '../../utils/AsyncGetSet';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
+import { CopilotStep, walkthroughable, useCopilot } from 'react-native-copilot';
 
-export default function DashboardScreen() {
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  responsiveHeight,
+  responsiveWidth,
+} from 'react-native-responsive-dimensions';
+
+const WalkthroughableView = walkthroughable(View);
+
+function DashboardScreen() {
   const [name, setName] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [dashboard, setDashboard] = useState([]);
   const [last_seven, setLastSeven] = useState([]);
+  const [length, setLength] = useState(null);
   const status = {
     0: 'Pending',
     1: 'Completed',
@@ -32,26 +42,50 @@ export default function DashboardScreen() {
   };
   const insets = useSafeAreaInsets();
 
+  const { start } = useCopilot();
+
+  useEffect(() => {
+    const showDashboardGuide = async () => {
+      if (!loading && !length) {
+        setTimeout(start, 1200);
+      }
+    };
+    showDashboardGuide();
+  }, [length, loading]);
+
+  useEffect(() => {
+    GetService();
+  }, []);
+
+  const GetService = async () => {
+    try {
+      let res = await get('service/service-categories');
+      setLength(res?.data?.data?.data?.length || null);
+    } catch (err) {
+      console.log('error', err);
+    } finally {
+      console.log('service count get...');
+    }
+  };
 
   useEffect(() => {
     const controller = new AbortController();
     const signal = controller.signal;
     const fetchData = async () => {
       try {
-        setLoading(true);
         const userName = await AsyncGet('userDetail', 'array');
         setName(userName.user.name);
         const result = await get('vendor/dashboard-details');
         setLastSeven(result?.data?.data?.last_seven_day_order);
         setDashboard(result?.data?.data);
-        setLoading(false);
       } catch (err) {
-        setLoading(false);
         if (err.name === 'AbortError') {
           console.log('Fetch cancelled due to component unmount');
         } else {
           console.error(err);
         }
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -62,7 +96,7 @@ export default function DashboardScreen() {
   }, []);
 
   return (
-    <SafeAreaView style={[styles.container,{paddingTop:insets.top}]}>
+    <SafeAreaView style={[styles.container, { paddingTop: insets.top }]}>
       <StatusBar />
       <Loader visible={loading} />
       <ScrollView contentContainerStyle={styles.scrollContainer}>
@@ -81,6 +115,7 @@ export default function DashboardScreen() {
           <DashboardHeader vendorName={`${name}`} />
         </View>
         {/* Summary Cards */}
+
         <View style={styles.summaryRow}>
           <SummaryCard
             title="Total Orders"
@@ -104,30 +139,71 @@ export default function DashboardScreen() {
             value={CurrencyFormate(parseInt(dashboard.allservices))}
             icon="box"
           />
+          {/* <CopilotStep
+            text="This is your dashboard overview. Here you can quickly track total orders, revenue, pending orders, and your available inventory."
+            order={1}
+            name="summary"
+          >
+            <WalkthroughableView
+              style={{
+                width: 0,
+                height: 0,
+                opacity: 0,
+                marginTop: responsiveHeight(20),
+              }}
+            ></WalkthroughableView>
+          </CopilotStep> */}
         </View>
 
         {/* Quick Actions */}
+
         <View
           style={[
             styles.section,
-            { flexDirection: 'row', justifyContent: 'space-around' },
+            { flexDirection: 'row', justifyContent: 'space-between' },
           ]}
         >
-          <QuickActionButton
-            icon="plus-square"
-            label="Add Service"
-            navigationPath="ServiceListScreen"
-          />
-          <QuickActionButton
-            icon="list"
-            label="Manage Orders"
-            navigationPath="OrderScreen"
-          />
-          <QuickActionButton
-            icon="settings"
-            label="Settings"
-            navigationPath="SettingListScreen"
-          />
+          <CopilotStep
+            text="Start by creating your first service so customers can place orders."
+            order={2}
+            name="addService"
+          >
+            <WalkthroughableView style={styles.copilotRow}>
+              <QuickActionButton
+                icon="plus-square"
+                label="Add Service"
+                navigationPath="ServiceListScreen"
+              />
+            </WalkthroughableView>
+          </CopilotStep>
+
+          <CopilotStep
+            text="View and manage all your customer orders here."
+            order={3}
+            name="manageOrders"
+          >
+            <WalkthroughableView style={styles.copilotRow}>
+              <QuickActionButton
+                icon="list"
+                label="Manage Orders"
+                navigationPath="OrderScreen"
+              />
+            </WalkthroughableView>
+          </CopilotStep>
+
+          <CopilotStep
+            text="Customize your account settings, and update your business details from here."
+            order={4}
+            name="settings"
+          >
+            <WalkthroughableView style={styles.copilotRow}>
+              <QuickActionButton
+                icon="settings"
+                label="Settings"
+                navigationPath="SettingListScreen"
+              />
+            </WalkthroughableView>
+          </CopilotStep>
         </View>
 
         {/* Recent Orders */}
@@ -147,6 +223,8 @@ export default function DashboardScreen() {
   );
 }
 
+export default DashboardScreen;
+
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.white, paddingBottom: 80 },
   scrollContainer: { padding: 16 },
@@ -162,5 +240,11 @@ const styles = StyleSheet.create({
     width: '40%',
     height: 70,
     padding: 20,
+  },
+  copilotRow: {
+    width: '30%',
+    marginBottom: 20,
+    borderRadius: 16,
+    overflow: 'hidden',
   },
 });

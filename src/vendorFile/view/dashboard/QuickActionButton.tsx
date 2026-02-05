@@ -22,7 +22,7 @@ export default function QuickActionButton({ icon, label,navigationPath }:any) {
 
 const styles = StyleSheet.create({
   button: {
-    width: '30%',
+    width: '100%',
     backgroundColor: '#e0f2fe',
     paddingVertical: 16,
     borderRadius: 10,

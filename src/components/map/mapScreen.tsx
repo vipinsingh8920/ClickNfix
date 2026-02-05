@@ -1,5 +1,4 @@
 // PlacesAutocompleteModal.js
-
 import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
@@ -78,7 +77,7 @@ const PlacesAutocompleteModal = ({ visible, onClose, onLocationConfirm }) => {
         );
 
         const address_components =
-          res.data.results[0]?.address_components || [];
+          res?.data?.results?.[0]?.address_components || [];
 
         const getComponent = type =>
           address_components.find(c => c.types.includes(type))?.long_name || '';
@@ -95,9 +94,7 @@ const PlacesAutocompleteModal = ({ visible, onClose, onLocationConfirm }) => {
             getComponent('administrative_area_level_2') ||
             '',
         };
-
         setSelectedLocation({ latitude, longitude });
-
         mapRef.current?.animateToRegion(
           {
             latitude,
@@ -107,7 +104,6 @@ const PlacesAutocompleteModal = ({ visible, onClose, onLocationConfirm }) => {
           },
           1000,
         );
-
         setMapLoading(false);
         confirmLocationSelection(locationDetails);
       },
